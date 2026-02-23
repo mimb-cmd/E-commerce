@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+.grid-container {
+    display: grid;
+    grid-template-areas: /*en 2 columnas*/
+    "header header"
+    "sidebar main"
+    "footer footer";
+    /*Primera columna: mide 250px fijos → será el sidebar.
+    Segunda columna: usa 1fr = ocupa todo el espacio restante → será el área de productos.*/
+    grid-template-columns: 250px 1fr;
+    /*auto → header se adapta al contenido
+    1fr → el área principal ocupa el espacio restante
+    auto → footer se adapta al contenido*/
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+    gap: 0px;
+    background-color: grey;
+}
+.header {
+    grid-area: header;
+    background: #6495ED;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: grey;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.main {
+    grid-area: main;
+    background: grey;
+    padding: 20px;
+}
+
+.footer {
+    grid-area: footer;
+    background: #FFFFFF; color: #A9A9A9;
+    padding: 20px;
+    text-align: center;
+}
+.header h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+.sidebar h2 {
+    margin: 0;
+    font-size: 16px;
+    color: black;
+}
+.sidebar p {
+    margin: 0;
+    font-size: 14px;
+    color: black;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /*crea 3 columnas iguales*/
+    gap: 20px;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: white;
+    align-items: center;
+    gap: 10px;
+}
+.product-card img {
+    width: 100%;
+    height: auto;
+
+}
+.product-card h3,
+.product-card p {
+    margin: 0; /* elimina márgenes por defecto que aumentan el espacio */
+}
+.product-card button {
+    width: 100%;
+    padding: 8px 12px;
+    background: #6495ED;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.product-card button:hover {
+    background-color: #45a049;
+}
+.sidebar .count {
+    color: #ccc; /* gris claro */
+    /*font-weight: normal; /* opcional, se vea más sutil */
+}
+.sidebar, .main {
+    padding: 20px; /* reemplaza el gap, mantiene espacio interno */
+}
